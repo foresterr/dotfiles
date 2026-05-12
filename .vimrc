@@ -13,6 +13,9 @@ packadd! hlyank
 " Plug plugin manager
 call plug#begin()
 Plug 'tpope/vim-sensible'
+Plug 'tpope/vim-vinegar'
+Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+Plug 'junegunn/fzf.vim'
 Plug 'sheerun/vim-polyglot'
 Plug 'tmsvg/pear-tree'
 Plug 'dense-analysis/ale'
@@ -23,7 +26,7 @@ Plug 'bling/vim-bufferline'
 Plug 'qpkorr/vim-bufkill'
 " Plug 'preservim/nerdcommenter'
 Plug 'MarcWeber/vim-addon-local-vimrc'
-Plug 'mcchrish/nnn.vim'
+" Plug 'mcchrish/nnn.vim'
 Plug 'bluz71/vim-moonfly-colors', { 'as': 'moonfly' }
 Plug 'bluz71/vim-nightfly-colors', { 'as': 'nightfly' }
 call plug#end()
@@ -33,7 +36,7 @@ let g:pear_tree_repeatable_expand=0
 let g:pear_tree_smart_openers = 1
 let g:pear_tree_smart_closers = 1
 let g:pear_tree_smart_backspace = 1
-let g:c_syntax_for_h = 1
+" let g:c_syntax_for_h = 1
 let g:ale_c_cc_executable='clang'
 let g:ale_c_cc_options='-fsyntax-only -std=c99 -Wall -Wextra -Wpedantic'
 let g:ale_python_flake8_options = '--max-line-length 89'
@@ -47,12 +50,18 @@ let g:airline#extensions#bufferline#enabled = 1
 let g:airline#extensions#ale#enabled = 1
 "let g:airline_powerline_fonts = 1
 let g:local_vimrc = {'names':['.local-vimrc']}
-let g:nnn#set_default_mappings = 0
-let g:nnn#layout = { 'left': '~20%' }
+" let g:nnn#set_default_mappings = 0
+" let g:nnn#layout = { 'left': '~20%' }
+" let g:nnn#action = {
+      \ '<c-r>': 'r' }
 
 " Set custom commands
-command NN NnnPicker %:p:h
-command NNN NnnExplorer
+" command NN NnnPicker %:p:h
+" command NNN NnnExplorer
+command RE Rexplore
+
+" Set custom mappings
+nnoremap <Enter> o<ESC>
 
 " showmode is somewhat redundant with airline
 set noshowmode

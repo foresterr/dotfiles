@@ -140,3 +140,5 @@ nn ()
         rm -f -- "$NNN_TMPFILE" > /dev/null
     }
 }
+
+[ -f ~/.fzf.bash ] && source ~/.fzf.bash
